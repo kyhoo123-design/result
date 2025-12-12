@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>작은별 변주곡 프로젝트</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #f3f5ff);
+      color: #333;
+      line-height: 1.5;
+    }
+
+    a {
+      color: #6a7bdc;
+      text-decoration: none;
+    }
+
+    h1, h2, h3 {
+      color: #3d4b8a;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(248, 250, 255, 0.9);
+      border-bottom: 1px solid #e0e4ff;
+      padding: 12px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    header nav a {
+      margin-left: 16px;
+      font-size: 0.9rem;
+    }
+
+    main {
+      padding: 24px 6vw 48px;
+    }
+
+    section {
+      margin-bottom: 64px;
+    }
+
+    .section-title {
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #7078a0;
+      margin-bottom: 24px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #ffffffcc;
+      border-radius: 24px;
+      padding: 20px 20px 24px;
+      box-shadow: 0 10px 30px rgba(107, 128, 255, 0.12);
+      border: 1px solid #e4e7ff;
+    }
+
+    .card-header {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #edf1ff;
+      color: #5c6bd2;
+    }
+
+    .iframe-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #e0e4ff;
+      background: #f6f7ff;
+    }
+
+    iframe {
+      border: 0;
+      width: 100%;
+      display: block;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4a538f;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #8790b7;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    textarea,
+    select {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #d8dcff;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fafbff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #8f9dff;
+      box-shadow: 0 0 0 2px rgba(143, 157, 255, 0.25);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a7b4ff, #7f92ff);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(127, 146, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(127, 146, 255, 0.45);
+    }
+
+    .btn-outline {
+      background: #f6f7ff;
+      color: #5860a5;
+      border: 1px solid #d9ddff;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #eef1ff;
+    }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 0.83rem;
+    }
+
+    .rubric-table th,
+    .rubric-table td {
+      padding: 6px 4px;
+      text-align: center;
+      border-bottom: 1px solid #ecefff;
+    }
+
+    .rubric-table th {
+      background: #f4f6ff;
+      color: #4c578f;
+      font-weight: 600;
+    }
+
+    .rubric-label {
+      text-align: left;
+      padding-left: 8px !important;
+      white-space: nowrap;
+    }
+
+    .rubric-select {
+      width: 100%;
+    }
+
+    .total-display {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #f3f6ff;
+      border: 1px dashed #c5ccff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-display span {
+      font-weight: 600;
+      color: #3f4b8f;
+    }
+
+    .total-display input {
+      width: 60px;
+      text-align: center;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+
+    .note-box {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #7a82aa;
+      background: #f7f8ff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px dashed #dde0ff;
+    }
+
+    .small {
+      font-size: 0.78rem;
+      color: #888fb0;
+    }
+
+    @media (max-width: 960px) {
+      header {
+        padding: 10px 4vw;
+      }
+      main {
+        padding: 16px 4vw 32px;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎵 작은별 변주곡 프로젝트</h1>
+    <nav>
+      <a href="#self-section">자기평가</a>
+      <a href="#peer-section">상호평가</a>
+      <a href="#final-section">최종점수</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 작은별 변주곡 만들기 + 자기평가 -->
+    <section id="self-section">
+      <div class="section-title">
+        <h2>① 작은별 변주곡 만들기 · 자기평가</h2>
+      </div>
+      <p class="section-subtitle">
+        왼쪽 뮤직랩에서 <strong>작은별 변주곡</strong>을 만든 후, 오른쪽에서
+        <strong>어떻게 변주했는지</strong> 정리하고 자기평가를 작성합니다.
+      </p>
+
+      <div class="card-grid">
+        <!-- 왼쪽: 뮤직랩 아이프레임 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>작은별 변주곡 만들기 (Music Lab)</h3>
+            <span class="badge">작업 영역</span>
+          </div>
+          <p class="small" style="margin-bottom:8px;">
+            아래 뮤직랩에서 리듬·가락·화성·음색·빠르기를 자유롭게 변주해 보세요.<br />
+            완성 후 <strong>오른쪽 폼에 곡 링크를 복사</strong>해서 붙여넣습니다.
+          </p>
+          <div class="iframe-wrapper">
+            <iframe
+              src="https://musiclab.chromeexperiments.com/Song-Maker/song/6242688881524736"
+              height="650"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 자기평가 폼 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>작은별 변주곡 자기평가</h3>
+            <span class="badge">Google Form 연동</span>
+          </div>
+          <p class="small" style="margin-bottom:8px;">
+            <strong>※ 제출 후 응답 수정은 구글폼 설정에 따릅니다.</strong>
+          </p>
+
+          <!-- 자기평가 구글폼 -->
+          <form
+            action="https://docs.google.com/forms/d/e/1FAIpQLSeMaRrNyT-iXJZhc10yCtBacc7amLoSHgQYYuIbGwhsj_TgpQ/formResponse"
+            method="POST"
+            target="_blank"
+          >
+            <div class="form-group">
+              <label for="self-id">학번</label>
+              <input
+                id="self-id"
+                name="entry.991880177"
+                type="text"
+                inputmode="numeric"
+                pattern="\d{5}"
+                placeholder="예: 30101"
+                required
+              />
+              <div class="hint">3학년 9반 1번인 경우 30901 (숫자 5개)</div>
+            </div>
+
+            <div class="form-group">
+              <label for="variation-link">자신이 만든 변주곡 링크</label>
+              <input
+                id="variation-link"
+                name="entry.212543506"
+                type="url"
+                placeholder="뮤직랩 곡 공유 링크를 붙여넣으세요."
+                required
+              />
+              <div class="hint">작업 후 Save버튼을 누른 후 copy link &gt; 링크 복사</div>
+            </div>
+
+            <div class="form-group">
+              <label for="rhythm-var">리듬 변주 설명</label>
+              <textarea
+                id="rhythm-var"
+                name="entry.1770269196"
+                placeholder="예) 원래 리듬에 붓점 리듬을 넣고, 드럼 비트를 새로 추가했습니다."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="melody-var">가락(선율) 변주 설명</label>
+              <textarea
+                id="melody-var"
+                name="entry.1413928038"
+                placeholder="예) 앞부분에 꾸밈음을 넣고, 마지막 마디에서 상행으로 변형했습니다."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="harmony-var">화성 변주 설명</label>
+              <textarea
+                id="harmony-var"
+                name="entry.929664192"
+                placeholder="예) 1도-4도-5도 화음 진행을 사용하고, 후반부에 6도 화음을 추가했습니다."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="timbre-var">음색(악기) 변주 설명</label>
+              <textarea
+                id="timbre-var"
+                name="entry.1208093326"
+                placeholder="예) 멜로디는 피아노, 반주는 스트링과 드럼으로 바꾸었습니다."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="tempo-var">빠르기(템포) 변주 설명</label>
+              <textarea
+                id="tempo-var"
+                name="entry.580652556"
+                placeholder="예) 앞부분은 느리게, 후반부는 점점 빠르게(Accelerando) 설정했습니다."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="self-eval">최종 자기평가</label>
+              <textarea
+                id="self-eval"
+                name="entry.1076962858"
+                placeholder="예) 리듬과 화성은 성공적으로 변주했지만, 음색 선택이 다소 단조로워 아쉬웠습니다. 다음에는 악기 구성을 더 다양하게 시도하고 싶습니다."
+              ></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="reset" class="btn-outline">다시 쓰기</button>
+              <button type="submit" class="btn-primary">자기변주 평가 제출</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 상호평가 영역 -->
+    <section id="peer-section">
+      <div class="section-title">
+        <h2>② 작은별 변주곡 상호평가</h2>
+      </div>
+      <p class="section-subtitle">
+        왼쪽의 스프레드시트에서 상호평가 결과를 확인하고, 오른쪽에서
+        <strong>한 명씩 상호평가</strong>를 입력합니다.<br />
+        (자기 번호는 평가할 수 없도록 막혀 있습니다.)
+      </p>
+
+      <div class="card-grid">
+        <!-- 왼쪽: 상호평가 결과 스프레드시트 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>자기평가 결과 스프레드시트</h3>
+            <span class="badge">실시간 결과</span>
+          </div>
+          <p class="small" style="margin-bottom:8px;">
+            각 행은 <strong>1번~30번 학번</strong>별로 개인이 창작한 변주곡의 설명을 볼 수 있습니다.
+          </p>
+          <div class="iframe-wrapper">
+            <iframe
+              src="https://docs.google.com/spreadsheets/d/1UVB761BmU6rllqpE5mEbvWcpwtyik1bKMF_fFEwooeQ/edit?resourcekey=&gid=80680845#gid=80680845"
+              height="650"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 상호평가 폼 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>상호평가 입력</h3>
+            <span class="badge">루브릭 자동 합산</span>
+          </div>
+
+          <p class="small" style="margin-bottom:8px;">
+            <strong>1명당 1회</strong>씩 제출합니다. (자기 번호는 평가 불가)<br />
+            루브릭 4개를 선택하면 <strong>총점이 자동 계산</strong>되고,
+            해당 번호의 엔트리에 전송됩니다.
+          </p>
+
+          <!-- 상호평가 구글폼 (action 수정 완료) -->
+          <form
+            id="peerForm"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSfeJXthH5MLfNKAd67wQGhGQaSa-CHGxYyyTtJg2iAkU8gP7w/formResponse"
+            method="POST"
+            target="_blank"
+            onsubmit="return handlePeerSubmit(event);"
+          >
+            <!-- 자기 학번 -->
+            <div class="form-group">
+              <label for="peer-self-id">자기 학번</label>
+              <input
+                id="peer-self-id"
+                name="entry.1925695851"
+                type="text"
+                inputmode="numeric"
+                pattern="\d{5}"
+                placeholder="예: 30101"
+                required
+              />
+              <div class="hint">숫자 5개</div>
+            </div>
+
+            <!-- 평가할 친구 번호 -->
+            <div class="form-group">
+              <label for="peer-number">평가할 친구 번호 (1~30)</label>
+              <input
+                id="peer-number"
+                type="number"
+                min="1"
+                max="30"
+                placeholder="예: 2"
+                required
+              />
+              <div class="hint">자신의 번호는 평가할 수 없습니다.</div>
+            </div>
+
+            <!-- 루브릭 테이블 -->
+            <div class="form-group">
+              <label>루브릭 평가 (각 항목 1~5점)</label>
+              <table class="rubric-table">
+                <thead>
+                  <tr>
+                    <th class="rubric-label">평가 기준</th>
+                    <th>1<br /><span class="small">매우 미흡</span></th>
+                    <th>2<br /><span class="small">미흡</span></th>
+                    <th>3<br /><span class="small">보통</span></th>
+                    <th>4<br /><span class="small">우수</span></th>
+                    <th>5<br /><span class="small">매우 우수</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="rubric-label">화성감</td>
+                    <td colspan="5">
+                      <select id="score-harmony" class="rubric-select" onchange="updateTotal();">
+                        <option value="">점수 선택</option>
+                        <option value="1">1 - 매우 미흡</option>
+                        <option value="2">2 - 미흡</option>
+                        <option value="3">3 - 보통</option>
+                        <option value="4">4 - 우수</option>
+                        <option value="5">5 - 매우 우수</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rubric-label">리듬감</td>
+                    <td colspan="5">
+                      <select id="score-rhythm" class="rubric-select" onchange="updateTotal();">
+                        <option value="">점수 선택</option>
+                        <option value="1">1 - 매우 미흡</option>
+                        <option value="2">2 - 미흡</option>
+                        <option value="3">3 - 보통</option>
+                        <option value="4">4 - 우수</option>
+                        <option value="5">5 - 매우 우수</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rubric-label">표현력</td>
+                    <td colspan="5">
+                      <select id="score-expression" class="rubric-select" onchange="updateTotal();">
+                        <option value="">점수 선택</option>
+                        <option value="1">1 - 매우 미흡</option>
+                        <option value="2">2 - 미흡</option>
+                        <option value="3">3 - 보통</option>
+                        <option value="4">4 - 우수</option>
+                        <option value="5">5 - 매우 우수</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rubric-label">창의성</td>
+                    <td colspan="5">
+                      <select id="score-creativity" class="rubric-select" onchange="updateTotal();">
+                        <option value="">점수 선택</option>
+                        <option value="1">1 - 매우 미흡</option>
+                        <option value="2">2 - 미흡</option>
+                        <option value="3">3 - 보통</option>
+                        <option value="4">4 - 우수</option>
+                        <option value="5">5 - 매우 우수</option>
+                      </select>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="total-display">
+                <span>총점</span>
+                <input id="total-score-display" type="text" value="0" readonly />
+              </div>
+              <div class="note-box">
+                화성감 · 리듬감 · 표현력 · 창의성을 합산하여
+                <strong>최대 20점</strong>입니다.
+              </div>
+            </div>
+
+            <!-- 한줄평가 -->
+            <div class="form-group">
+              <label for="peer-comment">한줄평가</label>
+              <textarea
+                id="peer-comment"
+                placeholder="예) 리듬과 화성이 안정적이고, 창의적인 아이디어가 돋보였습니다."
+              ></textarea>
+            </div>
+
+            <!-- 숨겨진 엔트리: 번호별 총점 -->
+            <!-- 총점 entry -->
+            <input type="hidden" id="total-1"  name="entry.1113339586" />
+            <input type="hidden" id="total-2"  name="entry.985681951" />
+            <input type="hidden" id="total-3"  name="entry.606615915" />
+            <input type="hidden" id="total-4"  name="entry.873850700" />
+            <input type="hidden" id="total-5"  name="entry.222130822" />
+            <input type="hidden" id="total-6"  name="entry.159712446" />
+            <input type="hidden" id="total-7"  name="entry.453889889" />
+            <input type="hidden" id="total-8"  name="entry.569812072" />
+            <input type="hidden" id="total-9"  name="entry.1975279579" />
+            <input type="hidden" id="total-10" name="entry.1417411243" />
+            <input type="hidden" id="total-11" name="entry.1680954898" />
+            <input type="hidden" id="total-12" name="entry.1654545017" />
+            <input type="hidden" id="total-13" name="entry.1919276282" />
+            <input type="hidden" id="total-14" name="entry.976817936" />
+            <input type="hidden" id="total-15" name="entry.1894523412" />
+            <input type="hidden" id="total-16" name="entry.660496710" />
+            <input type="hidden" id="total-17" name="entry.1979339420" />
+            <input type="hidden" id="total-18" name="entry.1096505125" />
+            <input type="hidden" id="total-19" name="entry.1927219924" />
+            <input type="hidden" id="total-20" name="entry.1674355271" />
+            <input type="hidden" id="total-21" name="entry.770959587" />
+            <input type="hidden" id="total-22" name="entry.1728060944" />
+            <input type="hidden" id="total-23" name="entry.1645560810" />
+            <input type="hidden" id="total-24" name="entry.697504136" />
+            <input type="hidden" id="total-25" name="entry.1608728716" />
+            <input type="hidden" id="total-26" name="entry.453651032" />
+            <input type="hidden" id="total-27" name="entry.487007968" />
+            <input type="hidden" id="total-28" name="entry.1304274896" />
+            <input type="hidden" id="total-29" name="entry.766323928" />
+            <input type="hidden" id="total-30" name="entry.577311777" />
+
+            <!-- 한줄평가 entry -->
+            <input type="hidden" id="comment-1"  name="entry.937690443" />
+            <input type="hidden" id="comment-2"  name="entry.385243776" />
+            <input type="hidden" id="comment-3"  name="entry.13060889" />
+            <input type="hidden" id="comment-4"  name="entry.539561814" />
+            <input type="hidden" id="comment-5"  name="entry.998603099" />
+            <input type="hidden" id="comment-6"  name="entry.1370282185" />
+            <input type="hidden" id="comment-7"  name="entry.57202028" />
+            <input type="hidden" id="comment-8"  name="entry.1966382885" />
+            <input type="hidden" id="comment-9"  name="entry.77263753" />
+            <input type="hidden" id="comment-10" name="entry.1798836962" />
+            <input type="hidden" id="comment-11" name="entry.2143878725" />
+            <input type="hidden" id="comment-12" name="entry.433140013" />
+            <input type="hidden" id="comment-13" name="entry.326753302" />
+            <input type="hidden" id="comment-14" name="entry.1066197795" />
+            <input type="hidden" id="comment-15" name="entry.1622104140" />
+            <input type="hidden" id="comment-16" name="entry.50459241" />
+            <input type="hidden" id="comment-17" name="entry.1646401552" />
+            <input type="hidden" id="comment-18" name="entry.314923150" />
+            <input type="hidden" id="comment-19" name="entry.1401102006" />
+            <input type="hidden" id="comment-20" name="entry.497549085" />
+            <input type="hidden" id="comment-21" name="entry.921471878" />
+            <input type="hidden" id="comment-22" name="entry.1895094834" />
+            <input type="hidden" id="comment-23" name="entry.1418835930" />
+            <input type="hidden" id="comment-24" name="entry.1699562989" />
+            <input type="hidden" id="comment-25" name="entry.1480438855" />
+            <input type="hidden" id="comment-26" name="entry.1770292489" />
+            <input type="hidden" id="comment-27" name="entry.1949383084" />
+            <input type="hidden" id="comment-28" name="entry.1984959004" />
+            <input type="hidden" id="comment-29" name="entry.453612068" />
+            <input type="hidden" id="comment-30" name="entry.568536970" />
+
+            <div class="btn-row">
+              <button type="reset" class="btn-outline">초기화</button>
+              <button type="submit" class="btn-primary">상호평가 제출</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 최종점수 / 한줄평가표 -->
+    <section id="final-section">
+      <div class="section-title">
+        <h2>③ 최종 평가 보기 (한줄평 + 최종점수)</h2>
+      </div>
+      <p class="section-subtitle">
+        상호평가와 자기평가를 모두 반영한 <strong>최종 한줄평가</strong>와
+        <strong>최종 점수</strong>를 확인할 수 있는 공간입니다.<br />
+        왼쪽은 한줄평가표, 오른쪽은 최종 점수표입니다.
+      </p>
+
+      <div class="card-grid">
+        <!-- 왼쪽: 한줄평가표 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>최종 한줄평가표</h3>
+            <span class="badge">코멘트 모음</span>
+          </div>
+          <p class="small" style="margin-bottom:8px;">
+            각 번호별로 친구들이 남긴 한줄평이 정리되어 있습니다.
+          </p>
+          <div class="iframe-wrapper">
+            <iframe
+              src="https://docs.google.com/spreadsheets/d/1E_BNb_T2IWOXTjFsDR5CkvkdthamNB3r5XQ_SvhAR7k/edit?gid=1018767519#gid=1018767519"
+              height="650"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 최종 점수표 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>최종 점수표</h3>
+            <span class="badge">총점 현황</span>
+          </div>
+          <p class="small" style="margin-bottom:8px;">
+            자기평가와 상호평가를 반영한 <strong>최종 점수</strong>를 확인할 수 있습니다.
+          </p>
+          <div class="iframe-wrapper">
+            <iframe
+              src="https://docs.google.com/spreadsheets/d/1E_BNb_T2IWOXTjFsDR5CkvkdthamNB3r5XQ_SvhAR7k/edit?gid=1893489368#gid=1893489368"
+              height="650"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 루브릭 점수 합산
+    function updateTotal() {
+      const h = parseInt(document.getElementById("score-harmony").value || "0", 10);
+      const r = parseInt(document.getElementById("score-rhythm").value || "0", 10);
+      const e = parseInt(document.getElementById("score-expression").value || "0", 10);
+      const c = parseInt(document.getElementById("score-creativity").value || "0", 10);
+      const sum = (h || 0) + (r || 0) + (e || 0) + (c || 0);
+      document.getElementById("total-score-display").value = sum;
+    }
+
+    // 상호평가 제출 전 검증 + 숨겨진 entry 채우기
+    function handlePeerSubmit(event) {
+      const selfIdInput = document.getElementById("peer-self-id");
+      const peerNumberInput = document.getElementById("peer-number");
+      const totalDisplay = document.getElementById("total-score-display");
+      const commentText = document.getElementById("peer-comment");
+
+      const selfId = (selfIdInput.value || "").trim();
+      const peerNum = parseInt((peerNumberInput.value || "").trim(), 10);
+      const total = parseInt((totalDisplay.value || "0").trim(), 10);
+
+      if (!/^\d{5}$/.test(selfId)) {
+        alert("학번을 정확히 5자리 숫자로 입력해 주세요.");
+        selfIdInput.focus();
+        event.preventDefault();
+        return false;
+      }
+
+      if (isNaN(peerNum) || peerNum < 1 || peerNum > 30) {
+        alert("평가할 친구 번호(1~30)를 정확히 입력해 주세요.");
+        peerNumberInput.focus();
+        event.preventDefault();
+        return false;
+      }
+
+      // 자기 번호 평가 방지: 학번의 마지막 두 자리 기준
+      const ownNum = parseInt(selfId.slice(-2), 10);
+      if (ownNum === peerNum) {
+        alert("자기 번호는 평가할 수 없습니다. 다른 친구 번호를 선택해 주세요.");
+        peerNumberInput.focus();
+        event.preventDefault();
+        return false;
+      }
+
+      // 총점 검사
+      if (!total || total <= 0) {
+        alert("루브릭 4개 항목의 점수를 모두 선택해 주세요.");
+        event.preventDefault();
+        return false;
+      }
+
+      // 숨겨진 엔트리 모두 초기화
+      for (let i = 1; i <= 30; i++) {
+        const t = document.getElementById("total-" + i);
+        const c = document.getElementById("comment-" + i);
+        if (t) t.value = "";
+        if (c) c.value = "";
+      }
+
+      // 선택된 번호에만 값 입력
+      const totalTarget = document.getElementById("total-" + peerNum);
+      const commentTarget = document.getElementById("comment-" + peerNum);
+      if (totalTarget) totalTarget.value = String(total);
+      if (commentTarget) commentTarget.value = (commentText.value || "").trim();
+
+      return true;
+    }
+  </script>
+</body>
+</html>
