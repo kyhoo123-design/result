@@ -1,803 +1,1025 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>작은별 변주곡 프로젝트</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root{
+      --bg:#f4f6ff;
+      --panel:#ffffff;
+      --ink:#1c2333;
+      --muted:#6b7487;
+      --line:#e8ecf7;
+      --soft:#f7f9ff;
+
+      --primary:#6b7bff;
+      --primary2:#8b7bff;
+
+      --shadow: 0 10px 30px rgba(20,26,45,.08);
+      --shadow2: 0 14px 40px rgba(20,26,45,.10);
+      --radius:18px;
+
+      --wrap:1280px;
+      --gap:18px;
+
+      /* ✅ 좌/우 동일 높이 */
+      --iframeH:650px;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif;
-      background: linear-gradient(135deg, #fdfbfb, #f3f5ff);
-      color: #333;
-      line-height: 1.5;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1000px 600px at 10% 0%, rgba(107,123,255,.10), transparent 60%),
+                  radial-gradient(900px 520px at 90% 10%, rgba(139,123,255,.10), transparent 60%),
+                  var(--bg);
     }
 
-    a {
-      color: #6a7bdc;
-      text-decoration: none;
-    }
-
-    h1, h2, h3 {
-      color: #3d4b8a;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    /* ===== Top Header ===== */
+    header{
+      position:sticky;
+      top:0;
+      z-index:60;
+      background: rgba(244,246,255,.92);
       backdrop-filter: blur(10px);
-      background: rgba(248, 250, 255, 0.9);
-      border-bottom: 1px solid #e0e4ff;
-      padding: 12px 6vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{
+      max-width:var(--wrap);
+      margin:0 auto;
+      padding:14px 16px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:-.2px;
+    }
+    .brand .ico{
+      width:24px;height:24px;
+      display:grid;place-items:center;
+      color:var(--primary);
+      background: rgba(107,123,255,.10);
+      border:1px solid rgba(107,123,255,.18);
+      border-radius:10px;
+    }
+    .brand .title{
+      font-size:15px;
+      color:#2a3350;
     }
 
-    header h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
+    nav{
+      display:flex;
+      gap:14px;
+      font-size:12px;
+      font-weight:800;
+    }
+    nav a{
+      color:#7a83a3;
+      text-decoration:none;
+      padding:6px 2px;
+      border-bottom:2px solid transparent;
+      transition:.15s ease;
+    }
+    nav a:hover{color:#56608a}
+    nav a.active{
+      color:var(--primary);
+      border-bottom-color: rgba(107,123,255,.55);
     }
 
-    header nav a {
-      margin-left: 16px;
-      font-size: 0.9rem;
+    /* ===== Sections ===== */
+    main{scroll-snap-type:y mandatory;}
+    section{
+      scroll-snap-align:start;
+      scroll-snap-stop:always;
+      padding:18px 0 28px;
+      min-height: calc(100vh - 58px);
+    }
+    @media (max-width: 980px){
+      main{scroll-snap-type:none;}
+      section{min-height:auto;}
     }
 
-    main {
-      padding: 24px 6vw 48px;
+    .pageHead{
+      margin:10px 0 16px;
+    }
+    .pageHead .kicker{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .badgeNum{
+      width:22px;height:22px;
+      border-radius:999px;
+      border:1px solid rgba(107,123,255,.35);
+      color:var(--primary);
+      display:grid;place-items:center;
+      font-weight:900;
+      font-size:12px;
+      background:#fff;
+      box-shadow: 0 10px 24px rgba(20,26,45,.06);
+    }
+    .pageHead h2{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-.4px;
+      color:#2a3350;
+    }
+    .pageHead p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.6;
+      max-width: 900px;
     }
 
-    section {
-      margin-bottom: 64px;
+    /* ===== Two-column cards ===== */
+    .grid2{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: var(--gap);
+      align-items:start;
+    }
+    @media (max-width: 980px){ .grid2{grid-template-columns:1fr;} }
+
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
     }
 
-    .section-title {
-      margin-bottom: 16px;
+    /* subtle corner highlight */
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      pointer-events:none;
+      background: radial-gradient(700px 220px at 20% 0%, rgba(107,123,255,.10), transparent 60%);
+      opacity:.9;
     }
 
-    .section-subtitle {
-      font-size: 0.9rem;
-      color: #7078a0;
-      margin-bottom: 24px;
+    .cardHead{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 16px 10px;
     }
 
-    .card-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .card {
-      background: #ffffffcc;
-      border-radius: 24px;
-      padding: 20px 20px 24px;
-      box-shadow: 0 10px 30px rgba(107, 128, 255, 0.12);
-      border: 1px solid #e4e7ff;
-    }
-
-    .card-header {
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .card-header h3 {
-      font-size: 1rem;
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: #edf1ff;
-      color: #5c6bd2;
-    }
-
-    .iframe-wrapper {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid #e0e4ff;
-      background: #f6f7ff;
-    }
-
-    iframe {
-      border: 0;
-      width: 100%;
-      display: block;
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #4a538f;
-    }
-
-    .hint {
-      font-size: 0.75rem;
-      color: #8790b7;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="url"],
-    textarea,
-    select {
-      padding: 8px 10px;
+    /* ✅ 제목을 더 “박스/태그”처럼 보이게 */
+    .cardHead .t{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
       border-radius: 12px;
-      border: 1px solid #d8dcff;
-      font-size: 0.9rem;
-      outline: none;
-      background: #fafbff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      background: rgba(107,123,255,.07);
+      border:1px solid rgba(107,123,255,.14);
+      font-weight:900;
+      color:#2a3350;
+      letter-spacing:-.2px;
+      font-size:13px;
+    }
+    .cardHead .t .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: linear-gradient(180deg, rgba(107,123,255,.95), rgba(139,123,255,.80));
+      box-shadow: 0 10px 18px rgba(107,123,255,.25);
     }
 
-    input:focus,
-    textarea:focus,
-    select:focus {
-      border-color: #8f9dff;
-      box-shadow: 0 0 0 2px rgba(143, 157, 255, 0.25);
-      background: #ffffff;
+    .pill{
+      font-size:11px;
+      font-weight:900;
+      color:var(--primary);
+      background: rgba(107,123,255,.10);
+      border:1px solid rgba(107,123,255,.18);
+      border-radius:999px;
+      padding:6px 10px;
+      position:relative;
+      box-shadow: 0 10px 22px rgba(20,26,45,.06);
     }
 
-    textarea {
-      min-height: 60px;
-      resize: vertical;
+    .cardBody{
+      position:relative;
+      padding:0 16px 16px;
     }
 
-    .btn-row {
-      margin-top: 8px;
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
+    .cardBody .desc{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
     }
 
-    button {
+    iframe{
+      width:100%;
+      height: var(--iframeH);
+      border:0;
+      border-radius: 14px;
+      background:#fff;
+      box-shadow: 0 10px 26px rgba(20,26,45,.06);
+    }
+
+    /* ✅ 우측 카드도 650 높이 고정(좌/우 동일) */
+    .panel650{
+      height: var(--iframeH);
+      overflow:auto;
+      padding-bottom: 8px;
+      border-radius: 14px;
+    }
+
+    /* ===== Form style ===== */
+    .miniNote{
+      margin: 0 0 10px;
+      color:#7a84a1;
+      font-size:11px;
+    }
+
+    label{
+      display:block;
+      margin:14px 0 6px;
+      font-size:12px;
+      font-weight:900;
+      color:#2a3350;
+      letter-spacing:-.2px;
+    }
+
+    .help{
+      margin-top:6px;
+      font-size:11px;
+      color:#8a93ab;
+    }
+
+    input[type="text"], textarea, select{
+      width:100%;
+      border:1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding:10px 12px;
+      outline:none;
+      transition: .12s ease;
+    }
+
+    textarea{min-height:88px; resize:vertical;}
+
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(107,123,255,.45);
+      box-shadow: 0 0 0 4px rgba(107,123,255,.12);
+      background:#fff;
+    }
+
+    /* ✅ 버튼 디자인 강화 */
+    .btnRow{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      margin-top:14px;
+      padding-bottom: 4px;
+    }
+    button{
+      border:1px solid rgba(107,123,255,.22);
+      background:#fff;
+      color:#2a3350;
+      font-weight:900;
       border-radius: 999px;
-      border: none;
-      padding: 8px 18px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      padding:10px 14px;
+      cursor:pointer;
+      transition: .15s ease;
+      box-shadow: 0 10px 22px rgba(20,26,45,.08);
+      letter-spacing:-.2px;
     }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #a7b4ff, #7f92ff);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(127, 146, 255, 0.35);
-    }
-
-    .btn-primary:hover {
+    button:hover{
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(127, 146, 255, 0.45);
+      box-shadow: 0 14px 28px rgba(20,26,45,.10);
+    }
+    button:active{
+      transform: translateY(0px);
+      box-shadow: 0 10px 22px rgba(20,26,45,.08);
+    }
+    button:focus{
+      outline:none;
+      box-shadow: 0 0 0 4px rgba(107,123,255,.14), 0 12px 26px rgba(20,26,45,.08);
+    }
+    button.primary{
+      border-color: rgba(107,123,255,.35);
+      background: linear-gradient(180deg, rgba(107,123,255,.35), rgba(139,123,255,.18));
+      color:#2a3350;
     }
 
-    .btn-outline {
-      background: #f6f7ff;
-      color: #5860a5;
-      border: 1px solid #d9ddff;
-      box-shadow: none;
+    .status{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: #fff;
+      font-size:12px;
+      color:#6b7487;
     }
+    .ok{color:#1a8b5f}
+    .warn{color:#9a5b00}
+    .bad{color:#c53232}
 
-    .btn-outline:hover {
-      background: #eef1ff;
+    /* ===== Peer scoring boxes ===== */
+    .row2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
     }
+    @media (max-width: 560px){ .row2{grid-template-columns:1fr;} }
 
-    .rubric-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 4px;
-      font-size: 0.83rem;
-    }
-
-    .rubric-table th,
-    .rubric-table td {
-      padding: 6px 4px;
-      text-align: center;
-      border-bottom: 1px solid #ecefff;
-    }
-
-    .rubric-table th {
-      background: #f4f6ff;
-      color: #4c578f;
-      font-weight: 600;
-    }
-
-    .rubric-label {
-      text-align: left;
-      padding-left: 8px !important;
-      white-space: nowrap;
-    }
-
-    .rubric-select {
-      width: 100%;
-    }
-
-    .total-display {
+    .scoreGrid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
       margin-top: 8px;
-      font-size: 0.9rem;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: #f3f6ff;
-      border: 1px dashed #c5ccff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    }
+    @media (max-width: 760px){ .scoreGrid{grid-template-columns:1fr 1fr;} }
+
+    .scoreBox{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(247,249,255,.95), rgba(255,255,255,.85));
+      border-radius: 14px;
+      padding:10px 10px;
+      box-shadow: 0 10px 22px rgba(20,26,45,.05);
+    }
+    .scoreBox .cap{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:8px;
+      color:#2a3350;
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:-.2px;
+    }
+    .scoreBox .cap span{
+      font-size:11px;
+      color:#8a93ab;
+      font-weight:800;
     }
 
-    .total-display span {
-      font-weight: 600;
-      color: #3f4b8f;
+    /* ===== Saved chips ===== */
+    .savedWrap{
+      margin-top: 12px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:12px;
+      box-shadow: 0 10px 26px rgba(20,26,45,.06);
+    }
+    .savedTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .savedTop .left{
+      font-weight:900;
+      color:#2a3350;
+      font-size:12px;
+      letter-spacing:-.2px;
+    }
+    .savedTop .right{
+      font-size:12px;
+      color:#7a84a1;
+      font-weight:800;
+    }
+    .bar{
+      height:10px;
+      background: rgba(28,35,51,.08);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(107,123,255,.90), rgba(139,123,255,.75));
+      border-radius:999px;
+      transition:.2s ease;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:10px;
+    }
+    .chip{
+      width:30px;height:28px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background: var(--soft);
+      color:#7a84a1;
+      font-size:12px;
+      font-weight:900;
+    }
+    .chip.done{
+      background: rgba(26,139,95,.10);
+      border-color: rgba(26,139,95,.18);
+      color:#2a3350;
+    }
+    .chip.me{
+      opacity:.45;
+      text-decoration: line-through;
     }
 
-    .total-display input {
-      width: 60px;
-      text-align: center;
-      font-weight: 700;
-      background: transparent;
-      border: none;
-      outline: none;
+    /* ===== Footer ===== */
+    footer{
+      border-top: 1px solid var(--line);
+      background: rgba(244,246,255,.92);
+      padding: 18px 0;
+      margin-top: 10px;
+    }
+    .foot{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      color:#7a84a1;
+      font-size:12px;
+      font-weight:800;
+    }
+    .foot .copy{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .copy .mark{
+      width:18px;height:18px;border-radius:8px;
+      background: rgba(107,123,255,.12);
+      border:1px solid rgba(107,123,255,.18);
+      display:grid;place-items:center;
+      color:var(--primary);
+      font-weight:900;
+      font-size:12px;
     }
 
-    .note-box {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: #7a82aa;
-      background: #f7f8ff;
-      border-radius: 12px;
-      padding: 8px 10px;
-      border: 1px dashed #dde0ff;
-    }
-
-    .small {
-      font-size: 0.78rem;
-      color: #888fb0;
-    }
-
-    @media (max-width: 960px) {
-      header {
-        padding: 10px 4vw;
-      }
-      main {
-        padding: 16px 4vw 32px;
-      }
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-      section {
-        margin-bottom: 40px;
-      }
-    }
+    /* hidden iframe */
+    #hiddenSubmitFrame{display:none;}
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>🎵 작은별 변주곡 프로젝트</h1>
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="ico">♫</div>
+      <div class="title">작은별 변주곡 프로젝트</div>
+    </div>
     <nav>
-      <a href="#self-section">자기평가</a>
-      <a href="#peer-section">상호평가</a>
-      <a href="#final-section">최종점수</a>
+      <a href="#self" class="tabLink">자기평가</a>
+      <a href="#peer" class="tabLink">동료평가</a>
+      <a href="#final" class="tabLink">최종점수</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- 1. 작은별 변주곡 만들기 + 자기평가 -->
-    <section id="self-section">
-      <div class="section-title">
-        <h2>① 작은별 변주곡 만들기 · 자기평가</h2>
+<iframe id="hiddenSubmitFrame" name="hiddenSubmitFrame"></iframe>
+
+<main>
+  <div class="wrap">
+
+    <!-- ===================== ① 자기평가 ===================== -->
+    <section id="self">
+      <div class="pageHead">
+        <div class="kicker">
+          <div class="badgeNum">1</div>
+          <h2>작은별 변주곡 만들기 · 자기평가</h2>
+        </div>
+        <p>왼쪽 뮤직랩에서 작은별 변주곡을 만든 뒤, 오른쪽에 변주 방법을 정리하고 자기평가를 작성합니다.</p>
       </div>
-      <p class="section-subtitle">
-        왼쪽 뮤직랩에서 <strong>작은별 변주곡</strong>을 만든 후, 오른쪽에서
-        <strong>어떻게 변주했는지</strong> 정리하고 자기평가를 작성합니다.
-      </p>
 
-      <div class="card-grid">
-        <!-- 왼쪽: 뮤직랩 아이프레임 -->
+      <div class="grid2">
         <div class="card">
-          <div class="card-header">
-            <h3>작은별 변주곡 만들기 (Music Lab)</h3>
-            <span class="badge">작업 영역</span>
+          <div class="cardHead">
+            <div class="t"><span class="dot"></span>작은별 변주곡 만들기 (Music Lab)</div>
+            <div class="pill">작업 영역</div>
           </div>
-          <p class="small" style="margin-bottom:8px;">
-            아래 뮤직랩에서 리듬·가락·화성·음색·빠르기를 자유롭게 변주해 보세요.<br />
-            완성 후 <strong>오른쪽 폼에 곡 링크를 복사</strong>해서 붙여넣습니다.
-          </p>
-          <div class="iframe-wrapper">
+          <div class="cardBody">
+            <p class="desc">리듬·가락·화성·음색·빠르기를 자유롭게 변주합니다. 완성 후 공유 링크를 복사하여 오른쪽에 입력합니다.</p>
             <iframe
+              loading="lazy"
               src="https://musiclab.chromeexperiments.com/Song-Maker/song/6242688881524736"
-              height="650"
-              loading="lazy"
-            ></iframe>
+              title="Google Music Lab Song Maker"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
 
-        <!-- 오른쪽: 자기평가 폼 -->
         <div class="card">
-          <div class="card-header">
-            <h3>작은별 변주곡 자기평가</h3>
-            <span class="badge">Google Form 연동</span>
+          <div class="cardHead">
+            <div class="t"><span class="dot"></span>작은별 변주곡 자기평가</div>
+            <div class="pill">Google Form 연동</div>
           </div>
-          <p class="small" style="margin-bottom:8px;">
-            <strong>※ 제출 후 응답 수정은 구글폼 설정에 따릅니다.</strong>
-          </p>
+          <div class="cardBody panel650">
+            <p class="miniNote">※ 제출 후 수정 여부는 구글폼 설정에 따라 달라집니다.</p>
 
-          <!-- 자기평가 구글폼 -->
-          <form
-            action="https://docs.google.com/forms/d/e/1FAIpQLSeMaRrNyT-iXJZhc10yCtBacc7amLoSHgQYYuIbGwhsj_TgpQ/formResponse"
-            method="POST"
-            target="_blank"
-          >
-            <div class="form-group">
-              <label for="self-id">학번</label>
-              <input
-                id="self-id"
-                name="entry.991880177"
-                type="text"
-                inputmode="numeric"
-                pattern="\d{5}"
-                placeholder="예: 30101"
-                required
-              />
-              <div class="hint">3학년 9반 1번인 경우 30901 (숫자 5개)</div>
-            </div>
+            <form id="selfForm" target="hiddenSubmitFrame" method="POST">
+              <label>학번</label>
+              <input type="text" inputmode="numeric" maxlength="5" placeholder="예: 30101" name="entry.991880177" required />
+              <div class="help">숫자 5자리로 입력합니다.</div>
 
-            <div class="form-group">
-              <label for="variation-link">자신이 만든 변주곡 링크</label>
-              <input
-                id="variation-link"
-                name="entry.212543506"
-                type="url"
-                placeholder="뮤직랩 곡 공유 링크를 붙여넣으세요."
-                required
-              />
-              <div class="hint">작업 후 Save버튼을 누른 후 copy link &gt; 링크 복사</div>
-            </div>
+              <label>자신이 만든 변주곡 링크</label>
+              <input type="text" placeholder="뮤직랩 공유 링크를 입력합니다." name="entry.212543506" required />
+              <div class="help">작업 후 Save → copy link로 링크를 복사합니다.</div>
 
-            <div class="form-group">
-              <label for="rhythm-var">리듬 변주 설명</label>
-              <textarea
-                id="rhythm-var"
-                name="entry.1770269196"
-                placeholder="예) 원래 리듬에 붓점 리듬을 넣고, 드럼 비트를 새로 추가했습니다."
-              ></textarea>
-            </div>
+              <label>리듬 변주 설명</label>
+              <textarea name="entry.1770269196" placeholder="예) 원래 리듬에 붓점 리듬을 넣고, 드럼 비트를 추가했습니다." required></textarea>
 
-            <div class="form-group">
-              <label for="melody-var">가락(선율) 변주 설명</label>
-              <textarea
-                id="melody-var"
-                name="entry.1413928038"
-                placeholder="예) 앞부분에 꾸밈음을 넣고, 마지막 마디에서 상행으로 변형했습니다."
-              ></textarea>
-            </div>
+              <label>가락(선율) 변주 설명</label>
+              <textarea name="entry.1413928038" placeholder="예) 앞부분에 꾸밈음을 넣고, 마지막 마디는 상행으로 바꿨습니다." required></textarea>
 
-            <div class="form-group">
-              <label for="harmony-var">화성 변주 설명</label>
-              <textarea
-                id="harmony-var"
-                name="entry.929664192"
-                placeholder="예) 1도-4도-5도 화음 진행을 사용하고, 후반부에 6도 화음을 추가했습니다."
-              ></textarea>
-            </div>
+              <label>화성 변주 설명</label>
+              <textarea name="entry.929664192" placeholder="예) 1도-4도-5도 진행을 사용하고, 후반부에 화음을 추가했습니다." required></textarea>
 
-            <div class="form-group">
-              <label for="timbre-var">음색(악기) 변주 설명</label>
-              <textarea
-                id="timbre-var"
-                name="entry.1208093326"
-                placeholder="예) 멜로디는 피아노, 반주는 스트링과 드럼으로 바꾸었습니다."
-              ></textarea>
-            </div>
+              <label>음색(악기) 변주 설명</label>
+              <textarea name="entry.1208093326" placeholder="예) 멜로디는 피아노, 반주는 스트링과 드럼으로 바꿨습니다." required></textarea>
 
-            <div class="form-group">
-              <label for="tempo-var">빠르기(템포) 변주 설명</label>
-              <textarea
-                id="tempo-var"
-                name="entry.580652556"
-                placeholder="예) 앞부분은 느리게, 후반부는 점점 빠르게(Accelerando) 설정했습니다."
-              ></textarea>
-            </div>
+              <label>빠르기(템포) 변주 설명</label>
+              <textarea name="entry.580652556" placeholder="예) 앞부분은 느리게, 후반부는 점점 빠르게 설정했습니다." required></textarea>
 
-            <div class="form-group">
-              <label for="self-eval">최종 자기평가</label>
-              <textarea
-                id="self-eval"
-                name="entry.1076962858"
-                placeholder="예) 리듬과 화성은 성공적으로 변주했지만, 음색 선택이 다소 단조로워 아쉬웠습니다. 다음에는 악기 구성을 더 다양하게 시도하고 싶습니다."
-              ></textarea>
-            </div>
+              <label>최종 자기평가</label>
+              <textarea name="entry.1076962858" placeholder="예) 변주 의도가 잘 드러났습니다. 다음에는 화성 변화를 더 과감하게 시도하고 싶습니다." required></textarea>
 
-            <div class="btn-row">
-              <button type="reset" class="btn-outline">다시 쓰기</button>
-              <button type="submit" class="btn-primary">자기변주 평가 제출</button>
-            </div>
-          </form>
+              <div class="btnRow">
+                <button type="reset">다시 쓰기</button>
+                <button class="primary" type="submit">자기평가 제출</button>
+              </div>
+
+              <div class="status" id="selfStatus">상태: <b>대기</b></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 상호평가 영역 -->
-    <section id="peer-section">
-      <div class="section-title">
-        <h2>② 작은별 변주곡 상호평가</h2>
+    <!-- ===================== ② 동료평가 ===================== -->
+    <section id="peer">
+      <div class="pageHead">
+        <div class="kicker">
+          <div class="badgeNum">2</div>
+          <h2>동료평가</h2>
+        </div>
+        <p>대상 번호를 선택하고 4개 기준을 채점한 뒤, 총점과 한줄평을 저장합니다. 필요한 만큼 저장 후 제출합니다.</p>
       </div>
-      <p class="section-subtitle">
-        왼쪽의 스프레드시트에서 상호평가 결과를 확인하고, 오른쪽에서
-        <strong>한 명씩 상호평가</strong>를 입력합니다.<br />
-        (자기 번호는 평가할 수 없도록 막혀 있습니다.)
-      </p>
 
-      <div class="card-grid">
-        <!-- 왼쪽: 상호평가 결과 스프레드시트 -->
+      <div class="grid2">
         <div class="card">
-          <div class="card-header">
-            <h3>자기평가 결과 스프레드시트</h3>
-            <span class="badge">실시간 결과</span>
+          <div class="cardHead">
+            <div class="t"><span class="dot"></span>동료평가 점수 보기</div>
+            <div class="pill">결과 표</div>
           </div>
-          <p class="small" style="margin-bottom:8px;">
-            각 행은 <strong>1번~30번 학번</strong>별로 개인이 창작한 변주곡의 설명을 볼 수 있습니다.
-          </p>
-          <div class="iframe-wrapper">
+          <div class="cardBody">
+            <p class="desc">저장·제출된 점수와 한줄평을 확인합니다.</p>
             <iframe
+              loading="lazy"
               src="https://docs.google.com/spreadsheets/d/1UVB761BmU6rllqpE5mEbvWcpwtyik1bKMF_fFEwooeQ/edit?resourcekey=&gid=80680845#gid=80680845"
-              height="650"
-              loading="lazy"
-            ></iframe>
+              title="Peer evaluation sheet"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
 
-        <!-- 오른쪽: 상호평가 폼 -->
         <div class="card">
-          <div class="card-header">
-            <h3>상호평가 입력</h3>
-            <span class="badge">루브릭 자동 합산</span>
+          <div class="cardHead">
+            <div class="t"><span class="dot"></span>동료평가 입력</div>
+            <div class="pill">Google Form 연동</div>
           </div>
 
-          <p class="small" style="margin-bottom:8px;">
-            <strong>1명당 1회</strong>씩 제출합니다. (자기 번호는 평가 불가)<br />
-            루브릭 4개를 선택하면 <strong>총점이 자동 계산</strong>되고,
-            해당 번호의 엔트리에 전송됩니다.
-          </p>
+          <div class="cardBody panel650">
+            <p class="miniNote">1~5점(매우미흡~매우우수). 자기 번호는 선택할 수 없습니다.</p>
 
-          <!-- 상호평가 구글폼 (action 수정 완료) -->
-          <form
-            id="peerForm"
-            action="https://docs.google.com/forms/d/e/1FAIpQLSfeJXthH5MLfNKAd67wQGhGQaSa-CHGxYyyTtJg2iAkU8gP7w/formResponse"
-            method="POST"
-            target="_blank"
-            onsubmit="return handlePeerSubmit(event);"
-          >
-            <!-- 자기 학번 -->
-            <div class="form-group">
-              <label for="peer-self-id">자기 학번</label>
-              <input
-                id="peer-self-id"
-                name="entry.1925695851"
-                type="text"
-                inputmode="numeric"
-                pattern="\d{5}"
-                placeholder="예: 30101"
-                required
-              />
-              <div class="hint">숫자 5개</div>
-            </div>
+            <form id="peerForm" target="hiddenSubmitFrame" method="POST">
+              <div class="row2">
+                <div>
+                  <label>자기 학번</label>
+                  <input id="myId" type="text" inputmode="numeric" maxlength="5" placeholder="예: 30101" name="entry.1925695851" required />
+                  <div class="help" id="myHint">자기 번호: -</div>
+                </div>
 
-            <!-- 평가할 친구 번호 -->
-            <div class="form-group">
-              <label for="peer-number">평가할 친구 번호 (1~30)</label>
-              <input
-                id="peer-number"
-                type="number"
-                min="1"
-                max="30"
-                placeholder="예: 2"
-                required
-              />
-              <div class="hint">자신의 번호는 평가할 수 없습니다.</div>
-            </div>
-
-            <!-- 루브릭 테이블 -->
-            <div class="form-group">
-              <label>루브릭 평가 (각 항목 1~5점)</label>
-              <table class="rubric-table">
-                <thead>
-                  <tr>
-                    <th class="rubric-label">평가 기준</th>
-                    <th>1<br /><span class="small">매우 미흡</span></th>
-                    <th>2<br /><span class="small">미흡</span></th>
-                    <th>3<br /><span class="small">보통</span></th>
-                    <th>4<br /><span class="small">우수</span></th>
-                    <th>5<br /><span class="small">매우 우수</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="rubric-label">화성감</td>
-                    <td colspan="5">
-                      <select id="score-harmony" class="rubric-select" onchange="updateTotal();">
-                        <option value="">점수 선택</option>
-                        <option value="1">1 - 매우 미흡</option>
-                        <option value="2">2 - 미흡</option>
-                        <option value="3">3 - 보통</option>
-                        <option value="4">4 - 우수</option>
-                        <option value="5">5 - 매우 우수</option>
-                      </select>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rubric-label">리듬감</td>
-                    <td colspan="5">
-                      <select id="score-rhythm" class="rubric-select" onchange="updateTotal();">
-                        <option value="">점수 선택</option>
-                        <option value="1">1 - 매우 미흡</option>
-                        <option value="2">2 - 미흡</option>
-                        <option value="3">3 - 보통</option>
-                        <option value="4">4 - 우수</option>
-                        <option value="5">5 - 매우 우수</option>
-                      </select>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rubric-label">표현력</td>
-                    <td colspan="5">
-                      <select id="score-expression" class="rubric-select" onchange="updateTotal();">
-                        <option value="">점수 선택</option>
-                        <option value="1">1 - 매우 미흡</option>
-                        <option value="2">2 - 미흡</option>
-                        <option value="3">3 - 보통</option>
-                        <option value="4">4 - 우수</option>
-                        <option value="5">5 - 매우 우수</option>
-                      </select>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rubric-label">창의성</td>
-                    <td colspan="5">
-                      <select id="score-creativity" class="rubric-select" onchange="updateTotal();">
-                        <option value="">점수 선택</option>
-                        <option value="1">1 - 매우 미흡</option>
-                        <option value="2">2 - 미흡</option>
-                        <option value="3">3 - 보통</option>
-                        <option value="4">4 - 우수</option>
-                        <option value="5">5 - 매우 우수</option>
-                      </select>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="total-display">
-                <span>총점</span>
-                <input id="total-score-display" type="text" value="0" readonly />
+                <div>
+                  <label>대상 번호</label>
+                  <select id="peerPick">
+                    <option value="">선택</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                    <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    <option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option>
+                    <option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option>
+                    <option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option>
+                    <option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option>
+                  </select>
+                  <div class="help" id="pickStatus">상태: 대상 선택</div>
+                </div>
               </div>
-              <div class="note-box">
-                화성감 · 리듬감 · 표현력 · 창의성을 합산하여
-                <strong>최대 20점</strong>입니다.
+
+              <div class="scoreGrid">
+                <div class="scoreBox">
+                  <div class="cap">화성감 <span>1~5</span></div>
+                  <select id="sHarmony">
+                    <option value="0">선택</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
+                <div class="scoreBox">
+                  <div class="cap">리듬감 <span>1~5</span></div>
+                  <select id="sRhythm">
+                    <option value="0">선택</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
+                <div class="scoreBox">
+                  <div class="cap">표현력 <span>1~5</span></div>
+                  <select id="sExpr">
+                    <option value="0">선택</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
+                <div class="scoreBox">
+                  <div class="cap">창의성 <span>1~5</span></div>
+                  <select id="sCreat">
+                    <option value="0">선택</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
               </div>
-            </div>
 
-            <!-- 한줄평가 -->
-            <div class="form-group">
-              <label for="peer-comment">한줄평가</label>
-              <textarea
-                id="peer-comment"
-                placeholder="예) 리듬과 화성이 안정적이고, 창의적인 아이디어가 돋보였습니다."
-              ></textarea>
-            </div>
+              <div class="status" style="margin-top:10px;">총점: <b id="sumScore">0</b> / 20</div>
 
-            <!-- 숨겨진 엔트리: 번호별 총점 -->
-            <!-- 총점 entry -->
-            <input type="hidden" id="total-1"  name="entry.1113339586" />
-            <input type="hidden" id="total-2"  name="entry.985681951" />
-            <input type="hidden" id="total-3"  name="entry.606615915" />
-            <input type="hidden" id="total-4"  name="entry.873850700" />
-            <input type="hidden" id="total-5"  name="entry.222130822" />
-            <input type="hidden" id="total-6"  name="entry.159712446" />
-            <input type="hidden" id="total-7"  name="entry.453889889" />
-            <input type="hidden" id="total-8"  name="entry.569812072" />
-            <input type="hidden" id="total-9"  name="entry.1975279579" />
-            <input type="hidden" id="total-10" name="entry.1417411243" />
-            <input type="hidden" id="total-11" name="entry.1680954898" />
-            <input type="hidden" id="total-12" name="entry.1654545017" />
-            <input type="hidden" id="total-13" name="entry.1919276282" />
-            <input type="hidden" id="total-14" name="entry.976817936" />
-            <input type="hidden" id="total-15" name="entry.1894523412" />
-            <input type="hidden" id="total-16" name="entry.660496710" />
-            <input type="hidden" id="total-17" name="entry.1979339420" />
-            <input type="hidden" id="total-18" name="entry.1096505125" />
-            <input type="hidden" id="total-19" name="entry.1927219924" />
-            <input type="hidden" id="total-20" name="entry.1674355271" />
-            <input type="hidden" id="total-21" name="entry.770959587" />
-            <input type="hidden" id="total-22" name="entry.1728060944" />
-            <input type="hidden" id="total-23" name="entry.1645560810" />
-            <input type="hidden" id="total-24" name="entry.697504136" />
-            <input type="hidden" id="total-25" name="entry.1608728716" />
-            <input type="hidden" id="total-26" name="entry.453651032" />
-            <input type="hidden" id="total-27" name="entry.487007968" />
-            <input type="hidden" id="total-28" name="entry.1304274896" />
-            <input type="hidden" id="total-29" name="entry.766323928" />
-            <input type="hidden" id="total-30" name="entry.577311777" />
+              <label>한줄평</label>
+              <input id="oneLine" type="text" placeholder="예) 리듬 설계가 안정적이고 악기 선택이 좋습니다." />
 
-            <!-- 한줄평가 entry -->
-            <input type="hidden" id="comment-1"  name="entry.937690443" />
-            <input type="hidden" id="comment-2"  name="entry.385243776" />
-            <input type="hidden" id="comment-3"  name="entry.13060889" />
-            <input type="hidden" id="comment-4"  name="entry.539561814" />
-            <input type="hidden" id="comment-5"  name="entry.998603099" />
-            <input type="hidden" id="comment-6"  name="entry.1370282185" />
-            <input type="hidden" id="comment-7"  name="entry.57202028" />
-            <input type="hidden" id="comment-8"  name="entry.1966382885" />
-            <input type="hidden" id="comment-9"  name="entry.77263753" />
-            <input type="hidden" id="comment-10" name="entry.1798836962" />
-            <input type="hidden" id="comment-11" name="entry.2143878725" />
-            <input type="hidden" id="comment-12" name="entry.433140013" />
-            <input type="hidden" id="comment-13" name="entry.326753302" />
-            <input type="hidden" id="comment-14" name="entry.1066197795" />
-            <input type="hidden" id="comment-15" name="entry.1622104140" />
-            <input type="hidden" id="comment-16" name="entry.50459241" />
-            <input type="hidden" id="comment-17" name="entry.1646401552" />
-            <input type="hidden" id="comment-18" name="entry.314923150" />
-            <input type="hidden" id="comment-19" name="entry.1401102006" />
-            <input type="hidden" id="comment-20" name="entry.497549085" />
-            <input type="hidden" id="comment-21" name="entry.921471878" />
-            <input type="hidden" id="comment-22" name="entry.1895094834" />
-            <input type="hidden" id="comment-23" name="entry.1418835930" />
-            <input type="hidden" id="comment-24" name="entry.1699562989" />
-            <input type="hidden" id="comment-25" name="entry.1480438855" />
-            <input type="hidden" id="comment-26" name="entry.1770292489" />
-            <input type="hidden" id="comment-27" name="entry.1949383084" />
-            <input type="hidden" id="comment-28" name="entry.1984959004" />
-            <input type="hidden" id="comment-29" name="entry.453612068" />
-            <input type="hidden" id="comment-30" name="entry.568536970" />
+              <div class="btnRow">
+                <button type="button" id="clearOne">현재 입력 지우기</button>
+                <button class="primary" type="button" id="saveOne">저장</button>
+              </div>
 
-            <div class="btn-row">
-              <button type="reset" class="btn-outline">초기화</button>
-              <button type="submit" class="btn-primary">상호평가 제출</button>
-            </div>
-          </form>
+              <div class="savedWrap">
+                <div class="savedTop">
+                  <div class="left">저장 현황</div>
+                  <div class="right">저장: <b id="doneCount">0</b>건</div>
+                </div>
+                <div class="bar"><div id="barFill"></div></div>
+                <div class="chips" id="tinyList"></div>
+              </div>
+
+              <div class="btnRow">
+                <button type="button" id="peerReset">전체 초기화</button>
+                <button class="primary" type="submit" id="peerSubmit">동료평가 제출</button>
+              </div>
+
+              <div class="status" id="peerStatus">상태: <b>대기</b></div>
+
+              <!-- ===== hidden inputs (엔트리 유지 / 변경 금지) ===== -->
+              <input type="hidden" name="entry.113339586" id="t1" />
+              <input type="hidden" name="entry.985681951" id="t2" />
+              <input type="hidden" name="entry.1894523412" id="t3" />
+              <input type="hidden" name="entry.660496710" id="t4" />
+              <input type="hidden" name="entry.1979339420" id="t5" />
+              <input type="hidden" name="entry.1096505125" id="t6" />
+              <input type="hidden" name="entry.1927219924" id="t7" />
+              <input type="hidden" name="entry.1674355271" id="t8" />
+              <input type="hidden" name="entry.770959587" id="t9" />
+              <input type="hidden" name="entry.1728060944" id="t10" />
+              <input type="hidden" name="entry.1645560810" id="t11" />
+              <input type="hidden" name="entry.697504136" id="t12" />
+              <input type="hidden" name="entry.1608728716" id="t13" />
+              <input type="hidden" name="entry.453651032" id="t14" />
+              <input type="hidden" name="entry.487007968" id="t15" />
+              <input type="hidden" name="entry.1304274896" id="t16" />
+              <input type="hidden" name="entry.766323928" id="t17" />
+              <input type="hidden" name="entry.577311777" id="t18" />
+              <input type="hidden" name="entry.606615915" id="t19" />
+              <input type="hidden" name="entry.873850700" id="t20" />
+              <input type="hidden" name="entry.222130822" id="t21" />
+              <input type="hidden" name="entry.159712446" id="t22" />
+              <input type="hidden" name="entry.453889889" id="t23" />
+              <input type="hidden" name="entry.569812072" id="t24" />
+              <input type="hidden" name="entry.1975279579" id="t25" />
+              <input type="hidden" name="entry.1417411243" id="t26" />
+              <input type="hidden" name="entry.1680954898" id="t27" />
+              <input type="hidden" name="entry.1654545017" id="t28" />
+              <input type="hidden" name="entry.1919276282" id="t29" />
+              <input type="hidden" name="entry.976817936" id="t30" />
+
+              <input type="hidden" name="entry.937690443" id="c1" />
+              <input type="hidden" name="entry.385243776" id="c2" />
+              <input type="hidden" name="entry.13060889" id="c3" />
+              <input type="hidden" name="entry.539561814" id="c4" />
+              <input type="hidden" name="entry.998603099" id="c5" />
+              <input type="hidden" name="entry.1370282185" id="c6" />
+              <input type="hidden" name="entry.57202028" id="c7" />
+              <input type="hidden" name="entry.1966382885" id="c8" />
+              <input type="hidden" name="entry.77263753" id="c9" />
+              <input type="hidden" name="entry.1798836962" id="c10" />
+              <input type="hidden" name="entry.2143878725" id="c11" />
+              <input type="hidden" name="entry.433140013" id="c12" />
+              <input type="hidden" name="entry.326753302" id="c13" />
+              <input type="hidden" name="entry.1066197795" id="c14" />
+              <input type="hidden" name="entry.1622104140" id="c15" />
+              <input type="hidden" name="entry.50459241" id="c16" />
+              <input type="hidden" name="entry.1646401552" id="c17" />
+              <input type="hidden" name="entry.314923150" id="c18" />
+              <input type="hidden" name="entry.1401102006" id="c19" />
+              <input type="hidden" name="entry.497549085" id="c20" />
+              <input type="hidden" name="entry.497549085" id="c20_dup_fix_ignore" style="display:none" />
+              <input type="hidden" name="entry.921471878" id="c21" />
+              <input type="hidden" name="entry.1895094834" id="c22" />
+              <input type="hidden" name="entry.1418835930" id="c23" />
+              <input type="hidden" name="entry.1699562989" id="c24" />
+              <input type="hidden" name="entry.1480438855" id="c25" />
+              <input type="hidden" name="entry.1770292489" id="c26" />
+              <input type="hidden" name="entry.1949383084" id="c27" />
+              <input type="hidden" name="entry.1984959004" id="c28" />
+              <input type="hidden" name="entry.453612068" id="c29" />
+              <input type="hidden" name="entry.568536970" id="c30" />
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 최종점수 / 한줄평가표 -->
-    <section id="final-section">
-      <div class="section-title">
-        <h2>③ 최종 평가 보기 (한줄평 + 최종점수)</h2>
+    <!-- ===================== ③ 최종점수 ===================== -->
+    <section id="final">
+      <div class="pageHead">
+        <div class="kicker">
+          <div class="badgeNum">3</div>
+          <h2>최종점수</h2>
+        </div>
+        <p>한줄평과 최종 점수를 확인합니다.</p>
       </div>
-      <p class="section-subtitle">
-        상호평가와 자기평가를 모두 반영한 <strong>최종 한줄평가</strong>와
-        <strong>최종 점수</strong>를 확인할 수 있는 공간입니다.<br />
-        왼쪽은 한줄평가표, 오른쪽은 최종 점수표입니다.
-      </p>
 
-      <div class="card-grid">
-        <!-- 왼쪽: 한줄평가표 -->
+      <div class="grid2">
         <div class="card">
-          <div class="card-header">
-            <h3>최종 한줄평가표</h3>
-            <span class="badge">코멘트 모음</span>
+          <div class="cardHead">
+            <div class="t"><span class="dot"></span>한줄평 보기</div>
+            <div class="pill">결과 표</div>
           </div>
-          <p class="small" style="margin-bottom:8px;">
-            각 번호별로 친구들이 남긴 한줄평이 정리되어 있습니다.
-          </p>
-          <div class="iframe-wrapper">
+          <div class="cardBody">
+            <p class="desc">동료평가에서 작성된 한줄평을 확인합니다.</p>
             <iframe
+              loading="lazy"
               src="https://docs.google.com/spreadsheets/d/1E_BNb_T2IWOXTjFsDR5CkvkdthamNB3r5XQ_SvhAR7k/edit?gid=1018767519#gid=1018767519"
-              height="650"
-              loading="lazy"
-            ></iframe>
+              title="Comment sheet"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
 
-        <!-- 오른쪽: 최종 점수표 -->
         <div class="card">
-          <div class="card-header">
-            <h3>최종 점수표</h3>
-            <span class="badge">총점 현황</span>
+          <div class="cardHead">
+            <div class="t"><span class="dot"></span>최종점수 보기</div>
+            <div class="pill">결과 표</div>
           </div>
-          <p class="small" style="margin-bottom:8px;">
-            자기평가와 상호평가를 반영한 <strong>최종 점수</strong>를 확인할 수 있습니다.
-          </p>
-          <div class="iframe-wrapper">
+          <div class="cardBody">
+            <p class="desc">최종 점수를 확인합니다.</p>
             <iframe
-              src="https://docs.google.com/spreadsheets/d/1E_BNb_T2IWOXTjFsDR5CkvkdthamNB3r5XQ_SvhAR7k/edit?gid=1893489368#gid=1893489368"
-              height="650"
               loading="lazy"
-            ></iframe>
+              src="https://docs.google.com/spreadsheets/d/1E_BNb_T2IWOXTjFsDR5CkvkdthamNB3r5XQ_SvhAR7k/edit?gid=1893489368#gid=1893489368"
+              title="Final score sheet"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <script>
-    // 루브릭 점수 합산
-    function updateTotal() {
-      const h = parseInt(document.getElementById("score-harmony").value || "0", 10);
-      const r = parseInt(document.getElementById("score-rhythm").value || "0", 10);
-      const e = parseInt(document.getElementById("score-expression").value || "0", 10);
-      const c = parseInt(document.getElementById("score-creativity").value || "0", 10);
-      const sum = (h || 0) + (r || 0) + (e || 0) + (c || 0);
-      document.getElementById("total-score-display").value = sum;
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="copy">
+        <div class="mark">©</div>
+        <div>Kim younghoo 2025</div>
+      </div>
+      <div>작은별 변주곡 프로젝트</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const isFiveDigits = (v) => /^[0-9]{5}$/.test(v);
+
+  // ===== Tab highlight =====
+  const tabLinks = $$(".tabLink");
+  const sections = ["self","peer","final"].map(id => document.getElementById(id));
+  const setActive = (id) => tabLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href")==="#" + id));
+  const obs = new IntersectionObserver((entries)=>{
+    const v = entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(v?.target?.id) setActive(v.target.id);
+  }, {threshold:[0.35,0.55,0.75]});
+  sections.forEach(s=>obs.observe(s));
+
+  // ===== Self form submit =====
+  const SELF_VIEWFORM = "https://docs.google.com/forms/d/e/1FAIpQLSeMaRrNyT-iXJZhc10yCtBacc7amLoSHgQYYuIbGwhsj_TgpQ/viewform";
+  $("#selfForm").action = SELF_VIEWFORM.replace("/viewform", "/formResponse");
+  $("#selfForm").addEventListener("submit", ()=> {
+    $("#selfStatus").innerHTML = '상태: <b class="ok">제출 완료</b>';
+  });
+
+  // ===== Peer form submit =====
+  const PEER_VIEWFORM = "https://docs.google.com/forms/d/e/1FAIpQLSfeJXthH5MLfNKAd67wQGhGQaSa-CHGxYyyTtJg2iAkU8gP7w/viewform";
+  const peerForm = $("#peerForm");
+  peerForm.action = PEER_VIEWFORM.replace("/viewform", "/formResponse");
+
+  const myIdEl = $("#myId");
+  const myHint = $("#myHint");
+  const pick = $("#peerPick");
+  const pickStatus = $("#pickStatus");
+  const peerStatus = $("#peerStatus");
+
+  const sHarmony = $("#sHarmony");
+  const sRhythm  = $("#sRhythm");
+  const sExpr    = $("#sExpr");
+  const sCreat   = $("#sCreat");
+  const sumScore = $("#sumScore");
+  const oneLine  = $("#oneLine");
+
+  const doneCountEl = $("#doneCount");
+  const barFill = $("#barFill");
+  const tinyList = $("#tinyList");
+
+  let lockedNo = null;
+  const done = new Set();
+
+  function getMyNumber(){
+    const v = myIdEl.value.trim();
+    if(!isFiveDigits(v)) return null;
+    const last2 = parseInt(v.slice(-2), 10);
+    if(Number.isNaN(last2) || last2 < 1 || last2 > 30) return null;
+    return last2;
+  }
+
+  function refreshChips(){
+    tinyList.innerHTML = "";
+    for(let n=1;n<=30;n++){
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = n;
+      if(lockedNo && n === lockedNo) chip.classList.add("me");
+      if(done.has(n)) chip.classList.add("done");
+      tinyList.appendChild(chip);
+    }
+  }
+
+  function refreshProgress(){
+    doneCountEl.textContent = done.size;
+    const denom = 29; // 시각화 기준(강제 아님)
+    const pct = Math.round((Math.min(done.size, denom) / denom) * 100);
+    barFill.style.width = pct + "%";
+  }
+
+  function applyLockToPicker(){
+    $$("#peerPick option").forEach(op=>{
+      if(!op.value) return;
+      const n = parseInt(op.value,10);
+      op.disabled = (lockedNo !== null && n === lockedNo);
+    });
+    if(lockedNo !== null && parseInt(pick.value,10) === lockedNo){
+      pick.value = "";
+    }
+  }
+
+  function updateSum(){
+    const a = parseInt(sHarmony.value,10) || 0;
+    const b = parseInt(sRhythm.value,10) || 0;
+    const c = parseInt(sExpr.value,10) || 0;
+    const d = parseInt(sCreat.value,10) || 0;
+    sumScore.textContent = (a+b+c+d);
+  }
+  [sHarmony,sRhythm,sExpr,sCreat].forEach(el=>el.addEventListener("change", updateSum));
+  updateSum();
+
+  myIdEl.addEventListener("input", ()=>{
+    lockedNo = getMyNumber();
+
+    done.clear();
+    for(let n=1;n<=30;n++){
+      $("#t"+n).value = "";
+      $("#c"+n).value = "";
     }
 
-    // 상호평가 제출 전 검증 + 숨겨진 entry 채우기
-    function handlePeerSubmit(event) {
-      const selfIdInput = document.getElementById("peer-self-id");
-      const peerNumberInput = document.getElementById("peer-number");
-      const totalDisplay = document.getElementById("total-score-display");
-      const commentText = document.getElementById("peer-comment");
-
-      const selfId = (selfIdInput.value || "").trim();
-      const peerNum = parseInt((peerNumberInput.value || "").trim(), 10);
-      const total = parseInt((totalDisplay.value || "0").trim(), 10);
-
-      if (!/^\d{5}$/.test(selfId)) {
-        alert("학번을 정확히 5자리 숫자로 입력해 주세요.");
-        selfIdInput.focus();
-        event.preventDefault();
-        return false;
-      }
-
-      if (isNaN(peerNum) || peerNum < 1 || peerNum > 30) {
-        alert("평가할 친구 번호(1~30)를 정확히 입력해 주세요.");
-        peerNumberInput.focus();
-        event.preventDefault();
-        return false;
-      }
-
-      // 자기 번호 평가 방지: 학번의 마지막 두 자리 기준
-      const ownNum = parseInt(selfId.slice(-2), 10);
-      if (ownNum === peerNum) {
-        alert("자기 번호는 평가할 수 없습니다. 다른 친구 번호를 선택해 주세요.");
-        peerNumberInput.focus();
-        event.preventDefault();
-        return false;
-      }
-
-      // 총점 검사
-      if (!total || total <= 0) {
-        alert("루브릭 4개 항목의 점수를 모두 선택해 주세요.");
-        event.preventDefault();
-        return false;
-      }
-
-      // 숨겨진 엔트리 모두 초기화
-      for (let i = 1; i <= 30; i++) {
-        const t = document.getElementById("total-" + i);
-        const c = document.getElementById("comment-" + i);
-        if (t) t.value = "";
-        if (c) c.value = "";
-      }
-
-      // 선택된 번호에만 값 입력
-      const totalTarget = document.getElementById("total-" + peerNum);
-      const commentTarget = document.getElementById("comment-" + peerNum);
-      if (totalTarget) totalTarget.value = String(total);
-      if (commentTarget) commentTarget.value = (commentText.value || "").trim();
-
-      return true;
+    if(lockedNo === null){
+      myHint.textContent = "자기 번호: -";
+      peerStatus.innerHTML = '상태: <b class="warn">학번(숫자 5자리) 입력</b>';
+    }else{
+      myHint.textContent = "자기 번호: " + lockedNo;
+      peerStatus.innerHTML = '상태: <b>대상 선택 후 저장</b>';
     }
-  </script>
+
+    applyLockToPicker();
+    refreshChips();
+    refreshProgress();
+    pick.value = "";
+    pickStatus.textContent = "상태: 대상 선택";
+    $("#clearOne").click();
+  });
+
+  pick.addEventListener("change", ()=>{
+    if(lockedNo === null){
+      pick.value = "";
+      pickStatus.innerHTML = '상태: <b class="warn">학번 입력 필요</b>';
+      return;
+    }
+    const p = parseInt(pick.value,10);
+    if(!p){
+      pickStatus.textContent = "상태: 대상 선택";
+      return;
+    }
+    if(p === lockedNo){
+      pick.value = "";
+      pickStatus.innerHTML = '상태: <b class="bad">자기 번호 선택 불가</b>';
+      return;
+    }
+
+    const cmt = $("#c"+p).value || "";
+    oneLine.value = cmt;
+
+    sHarmony.value="0"; sRhythm.value="0"; sExpr.value="0"; sCreat.value="0";
+    updateSum();
+
+    pickStatus.innerHTML = '상태: <b class="ok">대상 ' + p + ' 선택</b>';
+  });
+
+  $("#clearOne").addEventListener("click", ()=>{
+    sHarmony.value="0"; sRhythm.value="0"; sExpr.value="0"; sCreat.value="0";
+    oneLine.value="";
+    updateSum();
+  });
+
+  function canSave(){
+    if(lockedNo === null) return {ok:false, msg:"학번 입력 필요"};
+    const p = parseInt(pick.value,10);
+    if(!p) return {ok:false, msg:"대상 선택 필요"};
+    if(p === lockedNo) return {ok:false, msg:"자기 번호는 저장 불가"};
+    const total = parseInt(sumScore.textContent,10) || 0;
+    if(total < 4) return {ok:false, msg:"4개 항목 점수 선택 필요"};
+    return {ok:true, peer:p, total};
+  }
+
+  $("#saveOne").addEventListener("click", ()=>{
+    const v = canSave();
+    if(!v.ok){
+      peerStatus.innerHTML = '상태: <b class="warn">' + v.msg + '</b>';
+      return;
+    }
+    const p = v.peer;
+    const total = v.total;
+    const comment = (oneLine.value || "").trim();
+
+    $("#t"+p).value = String(total);
+    $("#c"+p).value = comment;
+
+    done.add(p);
+    refreshChips();
+    refreshProgress();
+
+    peerStatus.innerHTML = '상태: <b class="ok">저장 완료</b> (대상 ' + p + ', 총점 ' + total + ')';
+  });
+
+  $("#peerReset").addEventListener("click", ()=>{
+    if(!confirm("전체 초기화할까요?")) return;
+    for(let n=1;n<=30;n++){
+      $("#t"+n).value = "";
+      $("#c"+n).value = "";
+    }
+    done.clear();
+    pick.value="";
+    $("#clearOne").click();
+    refreshChips();
+    refreshProgress();
+    peerStatus.innerHTML = '상태: <b>초기화 완료</b>';
+    pickStatus.textContent = "상태: 대상 선택";
+  });
+
+  peerForm.addEventListener("submit", (e)=>{
+    if(lockedNo === null){
+      e.preventDefault();
+      peerStatus.innerHTML = '상태: <b class="warn">학번(숫자 5자리) 입력</b>';
+      return;
+    }
+    peerStatus.innerHTML = '상태: <b class="ok">제출 완료</b>';
+  });
+
+  refreshChips();
+  refreshProgress();
+</script>
 </body>
 </html>
+n
